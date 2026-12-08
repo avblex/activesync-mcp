@@ -19,6 +19,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"syscall"
+	"time"
 
 	"activesync-mcp/lib/config"
 	"activesync-mcp/lib/server"
@@ -77,6 +78,9 @@ func runServe(argv []string, configPath *string, stderr *os.File) int {
 	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.StringVar(configPath, "config", *configPath, "path to config.toml")
+	var idleTimeout time.Duration
+	fs.DurationVar(&idleTimeout, "idle-timeout", 0,
+		"exit after this duration with no MCP traffic received (0 = never)")
 	if err := fs.Parse(argv); err != nil {
 		return exitUsageErr
 	}
@@ -126,7 +130,15 @@ func runServe(argv []string, configPath *string, stderr *os.File) int {
 	defer push.Close()
 	push.Start(ctx)
 
-	if err := srv.Run(ctx, &mcp.StdioTransport{}); err != nil && !errors.Is(err, context.Canceled) {
+	var transport mcp.Transport = &mcp.StdioTransport{}
+	if idleTimeout > 0 {
+		transport = &idleTransport{
+			inner:   &mcp.StdioTransport{},
+			timeout: idleTimeout,
+			onIdle:  cancel, // cancels the signal.NotifyContext ctx → srv.Run returns
+		}
+	}
+	if err := srv.Run(ctx, transport); err != nil && !errors.Is(err, context.Canceled) {
 		fmt.Fprintf(stderr, "activesync-mcp: %v\n", err)
 		return exitRuntime
 	}
@@ -204,13 +216,16 @@ func printUsage(w *os.File) {
 	fmt.Fprintf(w, `activesync-mcp — MCP server exposing email, calendar, contacts, tasks, and notes via ActiveSync
 
 Usage:
-  activesync-mcp [serve] [--config PATH]
+  activesync-mcp [serve] [--config PATH] [--idle-timeout DURATION]
   activesync-mcp setup [--config PATH]
   activesync-mcp doctor [--config PATH]
 
 Default config path: %s
 
 The 'serve' subcommand starts the MCP stdio server (this is the default).
+Pass --idle-timeout 30m (for example) to exit after 30 minutes with no
+inbound MCP traffic — useful to reap orphaned processes whose MCP client
+died without closing the stdio pipe. Default is 0 (never).
 The 'setup' subcommand opens an interactive TUI for adding, editing, and
 deleting accounts. It manages the OS keyring entries for each account
 and offers a connection test before saving. Use it for first-run config

@@ -6,6 +6,12 @@ coverage.txt
 dist/
 tmp/
 /activesync-mcp
+*.exe
+state.db
+
+# Local junk
+codex-session-*.md
+host/
 
 # Editor
 .idea/
