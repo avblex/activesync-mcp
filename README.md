@@ -16,10 +16,41 @@ Built on top of [`github.com/hstern/go-activesync`](https://github.com/hstern/go
 
 ## Install
 
+### Download pre-built binaries
+
 Pre-built binaries for Linux, macOS, and Windows are attached to each
 release: <https://github.com/hstern/activesync-mcp/releases>.
 
-Or build from source:
+Each release includes:
+- `activesync-mcp-vX.Y.Z-linux-amd64` — Linux x86_64
+- `activesync-mcp-vX.Y.Z-linux-arm64` — Linux ARM64
+- `activesync-mcp-vX.Y.Z-darwin-amd64` — macOS Intel
+- `activesync-mcp-vX.Y.Z-darwin-arm64` — macOS Apple Silicon
+- `activesync-mcp-vX.Y.Z-windows-amd64.exe` — Windows x86_64
+
+**Linux / macOS:**
+
+```sh
+# Download (replace vX.Y.Z with the latest release tag)
+curl -L -o activesync-mcp \
+  https://github.com/hstern/activesync-mcp/releases/download/vX.Y.Z/activesync-mcp-vX.Y.Z-linux-amd64
+
+# Make executable and move to PATH
+chmod +x activesync-mcp
+sudo mv activesync-mcp /usr/local/bin/
+
+# Verify
+activesync-mcp version
+```
+
+**Windows:**
+
+1. Download `activesync-mcp-vX.Y.Z-windows-amd64.exe` from the [releases page](https://github.com/hstern/activesync-mcp/releases)
+2. Rename to `activesync-mcp.exe` (optional)
+3. Add to PATH or place in a directory on PATH (e.g., `C:\Users\YourName\bin\`)
+4. Verify: `activesync-mcp version`
+
+### Build from source
 
 ```sh
 go install github.com/hstern/activesync-mcp/cmd/activesync-mcp@latest
