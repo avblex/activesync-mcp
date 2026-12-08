@@ -36,11 +36,18 @@ func runSetup(argv []string, configPath *string, stdout, stderr *os.File) int {
 	// config.Load wraps the underlying os error in fmt.Errorf("open
 	// config: %w", ...), so the unwrap-aware errors.Is check is
 	// required — os.IsNotExist would miss it.
+	//
+	// We also tolerate validation errors (e.g., "no [[account]] entries")
+	// because setup is meant to create a valid config from scratch. In
+	// that case we start with an empty config and let the TUI populate it.
 	cfg, err := config.Load(*configPath)
 	switch {
 	case err == nil:
 		// loaded
 	case errors.Is(err, fs.ErrNotExist):
+		cfg = &config.Config{}
+	case err != nil && err.Error() == "config: no [[account]] entries":
+		// Empty or invalid config — start fresh for setup.
 		cfg = &config.Config{}
 	default:
 		fmt.Fprintf(stderr, "activesync-mcp setup: %v\n", err)
