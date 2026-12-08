@@ -61,9 +61,9 @@ activesync-mcp version
    Мастер найдёт EAS-endpoint, спросит пароль и сохранит его в системное
    хранилище (Windows: Credential Manager; Linux: Secret Service / GNOME
    Keyring; macOS: Keychain), затем запишет конфиг:
-   - Windows: `%APPDATA%\activesync-mcp\config.toml`
+   - Windows: `%USERPROFILE%\.config\activesync-mcp\config.toml`
    - Linux: `~/.config/activesync-mcp/config.toml`
-   - macOS: `~/Library/Application Support/activesync-mcp/config.toml`
+   - macOS: `~/.config/activesync-mcp/config.toml`
 
    Пример конфига (если не хотите запускать мастер): `config.example.toml`
    из этого архива — скопируйте по пути выше и заполните. На Linux без

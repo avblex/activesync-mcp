@@ -67,8 +67,7 @@ activesync-mcp autodiscover --email you@example.com
 
 ### 2. Write a config
 
-`~/.config/activesync-mcp/config.toml` (Linux / macOS) or
-`%APPDATA%\activesync-mcp\config.toml` (Windows):
+`~/.config/activesync-mcp/config.toml` (Linux / macOS / Windows):
 
 ```toml
 state_dir = "~/.local/state/activesync-mcp"
@@ -146,9 +145,7 @@ MCP `notifications/resources/updated` events that the client can subscribe to.
 ## Configuration reference
 
 Config lives in TOML at the platform-default path
-(`$XDG_CONFIG_HOME/activesync-mcp/config.toml` on Linux,
-`~/Library/Application Support/activesync-mcp/config.toml` on macOS,
-`%APPDATA%\activesync-mcp\config.toml` on Windows) or wherever
+(`~/.config/activesync-mcp/config.toml` on all platforms) or wherever
 `--config` points.
 
 ```toml
