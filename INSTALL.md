@@ -40,8 +40,17 @@ activesync-mcp version
 
 1. Распакуйте бинарник `activesync-mcp` (на Windows — `activesync-mcp.exe`)
    в удобное место, если ещё не сделали этого при скачивании:
-   - Windows: `%USERPROFILE%\go\bin\`
-   - Linux/macOS: `~/.local/bin/` (не забудьте `chmod +x`)
+   - Windows: `%USERPROFILE%\go\bin\` (создайте папку, если её нет)
+   - Linux/macOS: `~/.local/bin/` (создайте папку, если её нет, и не забудьте `chmod +x`)
+
+   **Добавьте в PATH**, если этой папки там ещё нет:
+   - Windows: Панель управления → Система → Дополнительные параметры → 
+     Переменные среды → Path → Изменить → Создать → укажите путь к папке
+   - Linux/macOS (bash/zsh): добавьте в `~/.bashrc` или `~/.zshrc`:
+     ```sh
+     export PATH="$HOME/.local/bin:$PATH"
+     ```
+     Затем выполните `source ~/.bashrc` (или `source ~/.zshrc`)
 
 2. Создайте конфиг и сохраните пароль (интерактивный мастер):
 
