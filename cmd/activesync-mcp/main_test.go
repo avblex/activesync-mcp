@@ -147,3 +147,19 @@ func TestRun_serveBadConfig(t *testing.T) {
 		t.Errorf("stderr: %q", e)
 	}
 }
+
+func TestRun_version(t *testing.T) {
+	out, errF, read := tempStdio(t)
+	code := run([]string{"version"}, out, errF)
+	if code != exitOK {
+		t.Fatalf("exit %d", code)
+	}
+	stdout, _ := read()
+	if !strings.Contains(stdout, "activesync-mcp") {
+		t.Errorf("stdout missing program name: %q", stdout)
+	}
+	// Version string should be non-empty (the const "0.1.0-dev" or ldflags override).
+	if len(strings.TrimSpace(stdout)) == 0 {
+		t.Error("version output is empty")
+	}
+}

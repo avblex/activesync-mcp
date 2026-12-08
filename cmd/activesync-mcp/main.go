@@ -55,6 +55,8 @@ func run(argv []string, stdout, stderr *os.File) int {
 		return runSetup(rest, &configPath, stdout, stderr)
 	case "doctor":
 		return runDoctor(rest, &configPath, stdout, stderr)
+	case "version":
+		return runVersion(stdout)
 	case "help", "-h", "--help":
 		printUsage(stdout)
 		return exitOK
@@ -212,6 +214,11 @@ in the OS keyring, and tests the connection before saving.
 	return nil, err
 }
 
+func runVersion(stdout *os.File) int {
+	fmt.Fprintf(stdout, "activesync-mcp %s\n", server.Version)
+	return exitOK
+}
+
 func printUsage(w *os.File) {
 	fmt.Fprintf(w, `activesync-mcp — MCP server exposing email, calendar, contacts, tasks, and notes via ActiveSync
 
@@ -219,6 +226,7 @@ Usage:
   activesync-mcp [serve] [--config PATH] [--idle-timeout DURATION]
   activesync-mcp setup [--config PATH]
   activesync-mcp doctor [--config PATH]
+  activesync-mcp version
 
 Default config path: %s
 
@@ -232,5 +240,6 @@ and offers a connection test before saving. Use it for first-run config
 or any later credential change.
 The 'doctor' subcommand validates the config and runs an HTTP OPTIONS
 request against each account's server (no Provision, no state mutation).
+The 'version' subcommand prints the build version and exits.
 `, config.DefaultPath())
 }

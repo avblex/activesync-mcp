@@ -21,7 +21,7 @@ import (
 // admin tools — used by tests that don't care about the EAS data path.
 func Build(cfg *config.Config, m *Manager) *mcp.Server {
 	s := mcp.NewServer(
-		&mcp.Implementation{Name: "activesync-mcp", Version: version},
+		&mcp.Implementation{Name: "activesync-mcp", Version: Version},
 		nil,
 	)
 	registerAccountsList(s, cfg)
@@ -37,6 +37,11 @@ func Build(cfg *config.Config, m *Manager) *mcp.Server {
 
 // version is bumped per release. Phase 1 placeholder.
 const version = "0.1.0-dev"
+
+// Version is the exported build version. It defaults to the internal
+// version constant but can be overridden at link time via
+// -ldflags="-X main.version=..." (see release.yml).
+var Version = version
 
 // AccountsListInput is empty; all configured accounts are returned.
 type AccountsListInput struct{}
