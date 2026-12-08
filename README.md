@@ -19,7 +19,7 @@ Built on top of [`github.com/hstern/go-activesync`](https://github.com/hstern/go
 ### Download pre-built binaries
 
 Pre-built binaries for Linux, macOS, and Windows are attached to each
-release: <https://github.com/hstern/activesync-mcp/releases>.
+release: <https://github.com/avblex/activesync-mcp/releases>.
 
 Each release includes:
 - `activesync-mcp-vX.Y.Z-linux-amd64` — Linux x86_64

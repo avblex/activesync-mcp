@@ -3,7 +3,7 @@
 ## Скачивание готового бинарника
 
 Готовые бинарники для Linux, macOS и Windows доступны в 
-[GitHub Releases](https://github.com/hstern/activesync-mcp/releases).
+[GitHub Releases](https://github.com/avblex/activesync-mcp/releases).
 
 Каждый релиз содержит:
 - `activesync-mcp-vX.Y.Z-linux-amd64` — Linux x86_64
@@ -17,7 +17,7 @@
 ```sh
 # Скачайте (замените vX.Y.Z на актуальный тег релиза)
 curl -L -o activesync-mcp \
-  https://github.com/hstern/activesync-mcp/releases/download/vX.Y.Z/activesync-mcp-vX.Y.Z-linux-amd64
+  https://github.com/avblex/activesync-mcp/releases/download/vX.Y.Z/activesync-mcp-vX.Y.Z-linux-amd64
 
 # Сделайте исполняемым и переместите в PATH
 chmod +x activesync-mcp
@@ -30,7 +30,7 @@ activesync-mcp version
 **Windows:**
 
 1. Скачайте `activesync-mcp-vX.Y.Z-windows-amd64.exe` со 
-   [страницы релизов](https://github.com/hstern/activesync-mcp/releases)
+   [страницы релизов](https://github.com/avblex/activesync-mcp/releases)
 2. Переименуйте в `activesync-mcp.exe` (опционально)
 3. Добавьте в PATH или поместите в директорию на PATH 
    (например, `C:\Users\YourName\bin\`)
